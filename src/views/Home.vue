@@ -34,11 +34,13 @@ const applicantsLink = computed(() => {
 const openCount = (key) => state.posts.filter((p) => p.status === 'OPEN' && p.category === key).length
 const hotKey = computed(() => CATEGORIES.reduce((a, c) => (openCount(c.key) > openCount(a.key) ? c : a)).key)
 
-// 로컬 여행지: 추천 코스가 있는 지방 지역
+// 로컬 여행지: 동네 자랑이나 여행 플랜이 있는 지방 권역
+const inA = (a, country, region) => country === a.country && a.prefs.includes(region)
 const locals = computed(() =>
-  AREAS.filter((a) => !a.metro && state.picks.some((k) => k.country === a.country && a.prefs.includes(k.region))).map((a) => ({
+  AREAS.filter((a) => !a.metro && (state.picks.some((k) => inA(a, k.country, k.region)) || state.plans.some((p) => inA(a, p.country, p.region)))).map((a) => ({
     ...a,
-    count: state.posts.filter((x) => x.status === 'OPEN' && x.itemCountry === a.country && a.prefs.includes(x.region)).length,
+    count: state.posts.filter((x) => x.status === 'OPEN' && inA(a, x.itemCountry, x.region)).length,
+    plans: state.plans.filter((p) => inA(a, p.country, p.region)).length,
   })),
 )
 
@@ -97,6 +99,7 @@ const posts = computed(() =>
         <img :src="illust(l.illust)" alt="" />
         <b>{{ tx(l.name) }}</b>
         <span><Flag :c="l.country" /> {{ t('place.items', { n: l.count }) }}</span>
+        <span v-if="l.plans" class="local-plans">{{ t('plan.count', { n: l.plans }) }}</span>
       </RouterLink>
     </div>
 

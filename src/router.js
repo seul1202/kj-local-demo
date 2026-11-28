@@ -10,6 +10,7 @@ import Category from './views/Category.vue'
 import Region from './views/Region.vue'
 import MapView from './views/MapView.vue'
 import PickNew from './views/PickNew.vue'
+import PlanNew from './views/PlanNew.vue'
 
 export default createRouter({
   history: createWebHashHistory(),
@@ -23,6 +24,7 @@ export default createRouter({
     { path: '/users/:id', component: UserProfile },
     { path: '/map', component: MapView },
     { path: '/picks/new', component: PickNew },
+    { path: '/plans/new', component: PlanNew },
     { path: '/guide', redirect: '/me' },
     { path: '/c/:key', component: Category },
     { path: '/r/:area', component: Region },

@@ -182,7 +182,7 @@ onMounted(scrollChat)
             <button class="btn btn-block" @click="review">{{ t('btn.review') }}</button>
           </div>
           <div v-else class="review-item"><b>{{ t('review.mine') }}</b> <span class="stars-text">{{ '★'.repeat(myReview.rating) }}</span><p>{{ tx(myReview.comment) }}</p></div>
-          <RouterLink :to="'/r/' + areaOf(post.itemCountry, post.region).key" class="visit-card">
+          <RouterLink :to="{ path: '/r/' + areaOf(post.itemCountry, post.region).key, query: { focus: 'plans' } }" class="visit-card">
             <img :src="illust(areaOf(post.itemCountry, post.region).illust)" alt="" />
             <div>
               <b>{{ t('trade.visit', { region: regionName(post.region) }) }}</b>

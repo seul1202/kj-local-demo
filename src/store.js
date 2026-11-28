@@ -5,7 +5,7 @@ import {
   gradeOf, currencyOf, calcAmounts, toKRW, isNewbie, NEWBIE_LIMIT_KRW,
 } from './rules.js'
 
-const KEY = 'sadaju-demo-v4'
+const KEY = 'sadaju-demo-v5'
 
 function load() {
   try {
@@ -226,6 +226,19 @@ export function addPick(data, offer) {
 
 export function toggleLike(pickId) {
   const p = state.picks.find((x) => x.id === pickId)
+  const i = p.likedBy.indexOf(me.value.id)
+  if (i >= 0) { p.likedBy.splice(i, 1); p.likes-- } else { p.likedBy.push(me.value.id); p.likes++ }
+}
+
+// 알뜰 여행 플랜 올리기 (그 지역 사람만)
+export function addPlan(data) {
+  const plan = { id: uid('pl'), authorId: me.value.id, country: me.value.country, region: me.value.region, likes: 0, likedBy: [], createdAt: Date.now(), ...data }
+  state.plans.push(plan)
+  return plan
+}
+
+export function togglePlanLike(planId) {
+  const p = state.plans.find((x) => x.id === planId)
   const i = p.likedBy.indexOf(me.value.id)
   if (i >= 0) { p.likedBy.splice(i, 1); p.likes-- } else { p.likedBy.push(me.value.id); p.likes++ }
 }

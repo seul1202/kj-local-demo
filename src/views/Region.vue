@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { state, me, userById, postById, toggleLike } from '../store.js'
 import { areaByKey, PICK_KINDS } from '../data/places.js'
@@ -13,6 +13,7 @@ import GradeBadge from '../components/GradeBadge.vue'
 import Postmark from '../components/Postmark.vue'
 import PostCard from '../components/PostCard.vue'
 import UserChip from '../components/UserChip.vue'
+import PlanCard from '../components/PlanCard.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -43,6 +44,14 @@ const posts = computed(() =>
     .sort((a, b) => (a.status === 'OPEN' ? 0 : 1) - (b.status === 'OPEN' ? 0 : 1) || b.bumpedAt - a.bumpedAt),
 )
 const people = computed(() => state.users.filter((u) => inArea(u.country, u.region)))
+
+// 알뜰 여행 플랜: 좋아요 많은 순
+const plans = computed(() =>
+  state.plans.filter((p) => inArea(p.country, p.region)).sort((a, b) => b.likes - a.likes || b.createdAt - a.createdAt),
+)
+const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+// 거래 완료 카드에서 오면 플랜으로 바로 이동
+onMounted(() => { if (route.query.focus === 'plans') nextTick(() => scrollTo('plans')) })
 </script>
 
 <template>
@@ -71,7 +80,7 @@ const people = computed(() => state.users.filter((u) => inArea(u.country, u.regi
     <p class="section-sub">{{ iLiveHere ? t('pick.sub') : t('pick.onlyLocal', { area: tx(area.name) }) }}</p>
 
     <div class="list">
-      <article v-for="k in picks" :key="k.id" class="pick">
+      <article v-for="k in picks" :id="'pick-' + k.id" :key="k.id" class="pick">
         <div class="pick-top">
           <div class="pick-thumb">
             <img v-if="k.image" :src="k.image" alt="" class="thumb-photo" />
@@ -99,6 +108,17 @@ const people = computed(() => state.users.filter((u) => inArea(u.country, u.regi
         </button>
       </article>
       <div v-if="!picks.length" class="empty small">{{ t('pick.none') }}</div>
+    </div>
+
+    <!-- 알뜰 여행 플랜 -->
+    <div id="plans" class="section-head">
+      <h3>{{ t('plan.title') }}</h3>
+      <RouterLink v-if="iLiveHere" :to="{ path: '/plans/new', query: { area: area.key } }" class="more"><Icon name="plus" :size="15" />{{ t('plan.add') }}</RouterLink>
+    </div>
+    <p class="section-sub">{{ t('plan.sub') }} · {{ t('plan.estimate') }}</p>
+    <div class="list">
+      <PlanCard v-for="p in plans" :key="p.id" :plan="p" @pick="(id) => scrollTo('pick-' + id)" />
+      <div v-if="!plans.length" class="empty small">{{ t('plan.none') }}</div>
     </div>
 
     <!-- 이 권역 상품 -->
