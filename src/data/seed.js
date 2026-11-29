@@ -205,5 +205,9 @@ export function createSeed() {
       tips: [L('월영교 야경은 무료예요', '月映橋の夜景は無料です'), L('찜닭은 2명이 한 마리면 충분해요', 'チムタクは2人で1羽で十分です'), L('마을까지 가는 버스는 자주 없으니 시간표를 꼭 확인하세요', '村へのバスは本数が少ないので時刻表を必ず確認')] },
   ]
 
+  // AI로 만든 이미지 (public/photos)
+  const PHOTO = { p1: 'p1', p2: 'p2', p3: 'p3', p4: 'p4', p9: 'p9', p5: 'kiring', p7: 'magnet', k1: 'kiring', k7: 'magnet', k2: 'k2', k4: 'k4', k8: 'k8' }
+  ;[...posts, ...picks].forEach((x) => { if (PHOTO[x.id]) x.image = 'photos/' + PHOTO[x.id] + '.jpg' })
+
   return { currentUserId: 'u1', users, posts, applications, trades, messages, reviews, reports: [], picks, plans }
 }

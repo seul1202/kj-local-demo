@@ -5,7 +5,7 @@ import {
   gradeOf, currencyOf, calcAmounts, toKRW, isNewbie, NEWBIE_LIMIT_KRW,
 } from './rules.js'
 
-const KEY = 'sadaju-demo-v5'
+const KEY = 'sadaju-demo-v6'
 
 function load() {
   try {
