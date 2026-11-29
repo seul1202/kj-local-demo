@@ -37,11 +37,13 @@ const hotKey = computed(() => CATEGORIES.reduce((a, c) => (openCount(c.key) > op
 // 로컬 여행지: 동네 자랑이나 여행 플랜이 있는 지방 권역
 const inA = (a, country, region) => country === a.country && a.prefs.includes(region)
 const locals = computed(() =>
-  AREAS.filter((a) => !a.metro && (state.picks.some((k) => inA(a, k.country, k.region)) || state.plans.some((p) => inA(a, p.country, p.region)))).map((a) => ({
+  AREAS.filter((a) => !a.metro).map((a) => ({
     ...a,
     count: state.posts.filter((x) => x.status === 'OPEN' && inA(a, x.itemCountry, x.region)).length,
     plans: state.plans.filter((p) => inA(a, p.country, p.region)).length,
-  })),
+  }))
+    // 플랜·한정템이 있는 곳을 앞으로
+    .sort((x, y) => y.plans - x.plans || y.count - x.count),
 )
 
 const posts = computed(() =>

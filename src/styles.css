@@ -546,3 +546,7 @@ textarea.input { resize: vertical; }
 @media (min-width: 1240px) {
   .list:has(> .postcard) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+@media (min-width: 900px) {
+  .locals { gap: 12px; }
+  .local-card { width: calc((100% - 60px) / 6); }
+}
