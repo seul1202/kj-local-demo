@@ -32,7 +32,7 @@ watchEffect(() => {
 <template>
   <div class="shell">
     <header class="topbar" :class="{ brand: isHome }">
-      <RouterLink to="/" class="logo">{{ t('app.logo') }}</RouterLink>
+      <RouterLink to="/" class="logo"><img src="./assets/logo.png" :alt="t('app.logo')" /></RouterLink>
       <UserSwitcher />
     </header>
 

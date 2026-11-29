@@ -13,8 +13,8 @@ JP_REGIONS.forEach((r, i) => { REGION_JA[r] = JP_JA[i] })
 
 const dict = {
   ko: {
-    'app.title': '사다줘 · 한일 현지 구매대행 마켓',
-    'app.logo': '(이름 미정)',
+    'app.title': 'DOSI TOSHI · 한일 현지 구매대행 마켓',
+    'app.logo': 'DOSI TOSHI',
     'demo.strip': '시연 모드 · 오른쪽 위에서 사용자를 바꿔 가며 양쪽 입장을 체험해 보세요',
     'switcher.title': '시연용 사용자 바꾸기',
     'tab.home': '홈', 'tab.new': '글쓰기', 'tab.chats': '거래 · 채팅', 'tab.me': '내 정보',
@@ -88,7 +88,7 @@ const dict = {
     'notFound.trade': '거래를 찾을 수 없어요.', 'trade.noAccess': '이 거래의 참여자만 볼 수 있어요.', 'trade.switchHint': '오른쪽 위에서 사용자를 바꿔 보세요.',
     'trade.iam': '나는', 'trade.partner': '거래 상대',
     'dispute.banner': '분쟁이 접수됐어요. 운영팀이 확인 중이며, 결제 금액은 계속 보관돼요.',
-    'next.pay': '<b>결제해 주세요.</b> 금액은 거래가 끝날 때까지 사다줘가 보관해요.',
+    'next.pay': '<b>결제해 주세요.</b> 금액은 거래가 끝날 때까지 DOSI TOSHI가 보관해요.',
     'pay.card': '카드', 'pay.easy': '간편결제', 'pay.bank': '계좌이체',
     'pay.mock': '시연용 모의 결제예요. 실제로 돈이 나가지 않아요.',
     'btn.payAmount': '{amount} 결제하기', 'btn.pay': '결제하기 · {amount}',
@@ -111,7 +111,7 @@ const dict = {
     'chat.title': '채팅', 'ph.chat': '메시지 보내기', 'btn.send': '전송',
 
     'sys.matched': '거래가 시작됐어요. {buyer}님이 결제하면 {agent}님이 구매를 진행해요.',
-    'sys.paid': '결제가 완료됐어요. 금액은 거래가 끝날 때까지 사다줘가 안전하게 보관해요.',
+    'sys.paid': '결제가 완료됐어요. 금액은 거래가 끝날 때까지 DOSI TOSHI가 안전하게 보관해요.',
     'sys.purchased': '대리구매자가 상품을 구매하고 영수증을 올렸어요.',
     'sys.shipped': '상품이 발송됐어요. ({carrier} {number})',
     'sys.done': '구매자가 수령을 확인했어요. 대리구매자에게 정산이 진행돼요.',
@@ -143,7 +143,7 @@ const dict = {
     'guide.n2': '지원하면 단골과 같은 순위로 <b>상단 노출</b> → 첫 거래를 빨리 할 수 있어요',
     'guide.n3': '안전을 위해 새싹 기간에는 <b>5만 원 이하</b> 거래만 맡을 수 있어요',
     'guide.safeTitle': '안전 거래',
-    'guide.s1': '구매자가 낸 돈은 수령 확인 전까지 사다줘가 보관해요 (에스크로).',
+    'guide.s1': '구매자가 낸 돈은 수령 확인 전까지 DOSI TOSHI가 보관해요 (에스크로).',
     'guide.s2': '대리구매자는 영수증과 송장번호를 꼭 올려야 해요.',
     'guide.s3': '문제가 생기면 거래 화면에서 분쟁 신고를 할 수 있어요.',
     'guide.s4': '환율은 시연용으로 ¥1 = ₩{rate} 고정이에요.',
@@ -184,8 +184,8 @@ const dict = {
   },
 
   ja: {
-    'app.title': 'サダジュ · 日韓ローカル購入代行マーケット',
-    'app.logo': '（名前未定）',
+    'app.title': 'DOSI TOSHI · 日韓ローカル購入代行マーケット',
+    'app.logo': 'DOSI TOSHI',
     'demo.strip': 'デモモード · 右上でユーザーを切り替えて、両方の立場を体験できます',
     'switcher.title': 'デモ用ユーザー切替',
     'tab.home': 'ホーム', 'tab.new': '投稿する', 'tab.chats': '取引・チャット', 'tab.me': 'マイページ',
@@ -259,7 +259,7 @@ const dict = {
     'notFound.trade': '取引が見つかりません。', 'trade.noAccess': 'この取引の参加者のみ閲覧できます。', 'trade.switchHint': '右上でユーザーを切り替えてみてください。',
     'trade.iam': '私は', 'trade.partner': '取引相手',
     'dispute.banner': 'トラブル申告を受け付けました。運営が確認中で、支払い金額は引き続き保管されます。',
-    'next.pay': '<b>お支払いください。</b>代金は取引完了までサダジュが保管します。',
+    'next.pay': '<b>お支払いください。</b>代金は取引完了までDOSI TOSHIが保管します。',
     'pay.card': 'カード', 'pay.easy': 'スマホ決済', 'pay.bank': '銀行振込',
     'pay.mock': 'デモ用の模擬決済です。実際にはお金は動きません。',
     'btn.payAmount': '{amount} 支払う', 'btn.pay': '支払う · {amount}',
@@ -282,7 +282,7 @@ const dict = {
     'chat.title': 'チャット', 'ph.chat': 'メッセージを送る', 'btn.send': '送信',
 
     'sys.matched': '取引が始まりました。{buyer}さんが支払うと{agent}さんが購入を進めます。',
-    'sys.paid': '支払いが完了しました。代金は取引完了までサダジュが安全に保管します。',
+    'sys.paid': '支払いが完了しました。代金は取引完了までDOSI TOSHIが安全に保管します。',
     'sys.purchased': '代理購入者が商品を購入し、レシートをアップしました。',
     'sys.shipped': '商品が発送されました。（{carrier} {number}）',
     'sys.done': '購入者が受け取りを確認しました。代理購入者への精算が行われます。',
@@ -314,7 +314,7 @@ const dict = {
     'guide.n2': '応募すると常連と同じ順位で<b>上位表示</b> → 初取引がしやすくなります',
     'guide.n3': '安全のため、わかば期間中は<b>5万ウォン（約5,400円）以下</b>の取引のみ引き受けられます',
     'guide.safeTitle': '安心取引',
-    'guide.s1': '購入者の代金は受け取り確認までサダジュが保管します（エスクロー）。',
+    'guide.s1': '購入者の代金は受け取り確認までDOSI TOSHIが保管します（エスクロー）。',
     'guide.s2': '代理購入者はレシートと追跡番号を必ずアップします。',
     'guide.s3': '問題があれば取引画面からトラブル申告ができます。',
     'guide.s4': '為替レートはデモ用に ¥1 = ₩{rate} で固定です。',

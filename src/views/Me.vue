@@ -81,7 +81,7 @@ async function reset() {
 
     <div v-if="slots" class="slots">
       <div v-for="i in slots.total" :key="i" class="slot" :class="{ on: i <= slots.filled }">
-        <Postmark v-if="i <= slots.filled" :size="58" top="SADAJU" bottom="OK" :middle="String(i)" />
+        <Postmark v-if="i <= slots.filled" :size="58" top="DOSI TOSHI" bottom="OK" :middle="String(i)" />
         <template v-else>{{ i }}</template>
       </div>
     </div>

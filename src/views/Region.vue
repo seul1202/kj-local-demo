@@ -61,7 +61,7 @@ onMounted(() => { if (route.query.focus === 'plans') nextTick(() => scrollTo('pl
 
     <!-- 엽서 모양 머리 -->
     <section class="postcard-head" :style="{ background: area.tint }">
-      <Postmark class="postcard-head-mark" :size="70" :top="tx(area.name).split(' · ')[0]" :bottom="area.metro ? t('region.metro') : t('local')" middle="SADAJU" />
+      <Postmark class="postcard-head-mark" :size="70" :top="tx(area.name).split(' · ')[0]" :bottom="area.metro ? t('region.metro') : t('local')" middle="DOSI TOSHI" />
       <div class="postcard-head-text">
         <p class="muted small"><Flag :c="area.country" /> {{ countryName(area.country) }}</p>
         <h2>{{ tx(area.name) }}</h2>

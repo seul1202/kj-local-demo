@@ -525,3 +525,8 @@ textarea.input { resize: vertical; }
 .plan-row-day { flex: 0 0 82px; }
 .plan-row-time { flex: 0 0 104px; }
 .plan-row-cost { flex: 0 0 110px; }
+
+/* DOSI TOSHI 로고 */
+.logo::before { display: none; }
+.logo img { display: block; height: 34px; width: auto; }
+.topbar.brand .logo img { background: #fff; padding: 4px 8px; border-radius: 10px; box-shadow: 0 1px 3px rgba(60, 35, 10, .2); }
