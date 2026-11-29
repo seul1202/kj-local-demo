@@ -529,3 +529,20 @@ textarea.input { resize: vertical; }
 /* DOSI TOSHI 로고 */
 .logo::before { display: none; }
 .logo img { display: block; height: 50px; width: auto; }
+
+/* PC: 같은 링크에서 넓은 화면이면 가로로 펼친다 */
+@media (min-width: 900px) {
+  .shell { max-width: 1100px; }
+  .tabbar, .cta-bar { max-width: 1100px; }
+  .content { padding: 24px 32px 110px; }
+  .home-head { margin: 0 -32px; padding-left: 40px; padding-right: 40px; }
+  .home-sheet { margin: -26px -32px 0; padding: 26px 32px 0; }
+  .locals, .detail-hero { margin-left: -32px; margin-right: -32px; padding-left: 32px; padding-right: 32px; }
+  .quick { grid-template-columns: repeat(6, 1fr); }
+  .tiles { grid-template-columns: repeat(2, 1fr); max-width: 700px; }
+  .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .list > .empty { grid-column: 1 / -1; }
+}
+@media (min-width: 1240px) {
+  .list:has(> .postcard) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
