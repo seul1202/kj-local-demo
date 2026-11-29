@@ -9,7 +9,7 @@ import { AREAS } from '../data/places.js'
 import PostCard from '../components/PostCard.vue'
 
 // 포장 테이프에 반복 인쇄되는 문구
-const tapeText = 'DOSI TOSHI · 도시 토시 · ドシトシ · 취급주의 · 取扱注意 · '.repeat(4)
+const tapeText = '도시토시 · ドシトシ · DOSI TOSHI · 都市都市 · '.repeat(4)
 
 const type = ref('REQUEST')
 const country = ref(me.value.country === 'KR' ? 'JP' : 'KR')
